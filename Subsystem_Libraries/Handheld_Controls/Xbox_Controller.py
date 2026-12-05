@@ -4,7 +4,7 @@
     To use:
     1. use setUpController() to set up the controller (outside the loop)
     2. use getInput(controller) to get the controller input (inside the loop)
-        ljh, ljv, rjh, rjv, lt, rt, A, B, X, Y, lb, rb, back, start, ljb, rjb, dpl, dpr, dpu, dpd = Xbox_Controller.getInput(controller)
+        ljh, ljv, rjh, rjv, lt, rt, A, B, X, Y, lb, rb, back, start, ljb, rjb, dpl, dpr, dpu, dpd = Xbox_Controller.getInput(Xbox_Controller.controller)
     3. profit
 '''
 import pygame
@@ -42,9 +42,9 @@ def getInput(controller, Deadzone=Trigger_Deadzone):
     pygame.event.pump() #this updates controller input
 
     ljh = deadzone(controller.get_axis(0), Deadzone)   # left joystick horizontal
-    ljv = deadzone(controller.get_axis(1), Deadzone)   # left joystick vertical
+    ljv = -1 * deadzone(controller.get_axis(1), Deadzone)   # left joystick vertical (up +, down -)
     rjh = deadzone(controller.get_axis(2), Deadzone)   # right joystick horizontal
-    rjv = deadzone(controller.get_axis(3), Deadzone)   # right joystick vertical
+    rjv = -1 * deadzone(controller.get_axis(3), Deadzone)   # right joystick vertical (up +, down -)
     lt = normalizeTrigger(controller.get_axis(4), Deadzone)     # left trigger
     rt = normalizeTrigger(controller.get_axis(5), Deadzone)     # right trigger
 
